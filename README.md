@@ -1,42 +1,5 @@
 # Secret-Vault
 
-## התקנת OpenSSL ו־Git ב־Windows
-
-### הורדת OpenSSL והגדרת PATH
-
-במחשב Windows ‏64 סיביות (x64), [הורידו את Win64 OpenSSL Light](https://slproweb.com/products/Win32OpenSSL.html) והתקינו אותו. אם OpenSSL כבר מותקן, עברו ישר לפקודות.
-
-פתחו PowerShell והדביקו את הקוד הבא. אם התקנתם במיקום אחר, עדכנו את השורה הראשונה כך שתצביע על התיקייה שמכילה את `openssl.exe`.
-
-```powershell
-$bin = "$env:ProgramFiles\OpenSSL-Win64\bin"
-if (Test-Path "$bin\openssl.exe") {
-    $env:Path = "$bin;$env:Path"
-    openssl version
-} else {
-    Write-Warning "Check the OpenSSL installation path: $bin"
-}
-```
-
-אם מופיע מספר גרסה, אפשר להמשיך באותו חלון. כדי לשמור את ההגדרה גם לחלונות חדשים, הריצו באותו חלון את הפקודות הבאות. הן מעדכנות את ה־PATH של המשתמש הנוכחי בלבד.
-
-```powershell
-$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
-if ((Test-Path "$bin\openssl.exe") -and ($userPath -split ';' -notcontains $bin)) {
-    [Environment]::SetEnvironmentVariable('Path', "$bin;$userPath", 'User')
-}
-```
-
-אם בית הספר חוסם שמירת משתני סביבה, הריצו את הקטע הראשון בכל חלון PowerShell שבו תשתמשו ב־OpenSSL.
-
-### הורדת Git
-
-[הורידו את Git ל־Windows](https://git-scm.com/download/win) והתקינו עם הגדרות ברירת המחדל. פתחו חלון PowerShell חדש ובדקו שמופיע מספר גרסה.
-
-```powershell
-git --version
-```
-
 Secret-Vault היא תוכנת CLI לשיתוף קבצים מוצפנים. בעל הקובץ בוחר 2–16 משתמשים מורשים וסף אישורים. הקובץ, המפתח הפרטי ושחזור המפתח נשארים בצד הלקוח; השרת מנהל חשבונות, הרשאות וחומר מוצפן.
 
 ## איך השיתוף עובד
@@ -55,7 +18,18 @@ Secret-Vault היא תוכנת CLI לשיתוף קבצים מוצפנים. בע�
 
 ## הורדה והתקנה
 
-הורידו את הפרויקט המלא בכל מחשב שבו תריצו את התוכנה. נדרשים Git, Python 3.12 ו־OpenSSL ליצירת תעודת TLS.
+בכל מחשב נדרשים Python 3.12 ו־[Git ל־Windows](https://git-scm.com/download/win). התקינו את Git עם הגדרות ברירת המחדל ופתחו חלון PowerShell חדש.
+
+**OpenSSL נדרש רק במחשב השרת ליצירת התעודה.** הוא כלול ב־Git ל־Windows. אם PowerShell לא מזהה את `openssl`, הריצו פעם אחת בחלון שבו תיצרו את התעודה:
+
+```powershell
+Set-Alias openssl "$env:ProgramFiles\Git\usr\bin\openssl.exe"
+openssl version
+```
+
+אם מופיע מספר גרסה, אפשר להמשיך באותו חלון. אם הקובץ חסר, [הורידו את Win64 OpenSSL Light](https://slproweb.com/products/Win32OpenSSL.html) והחליפו בפקודה הראשונה את `Git\usr\bin` ב־`OpenSSL-Win64\bin`.
+
+**הורדת הפרויקט בכל מחשב**
 
 ```powershell
 git clone https://github.com/arielushka/Secret_Vault.git Secret_Vault
