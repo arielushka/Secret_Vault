@@ -6,7 +6,7 @@ from client.crypto.rsa_manager import RSAEncryption
 
 
 def encrypt_share(share, public_key):
-    max_size = public_key.key_size // 8 - 2 * 32 - 2  # OAEP with SHA-256
+    max_size = public_key.size_in_bytes() - 2 * 32 - 2  # OAEP with SHA-256
     if len(share) > max_size:
         raise ValueError("Share is too large for RSA")
     ciphertext = RSAEncryption.encrypt(share, public_key)
